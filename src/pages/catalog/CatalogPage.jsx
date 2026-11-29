@@ -10,8 +10,8 @@ import { Icon } from '../../components/ui/Icon.jsx'
 import styles from './CatalogPage.module.css'
 
 function CatalogHero({ products }) {
-  const jacket = products.find((product) => product.id === 3) || products[0]
-  const bag = products.find((product) => product.id === 1) || products[1]
+  const clothing = products.find((product) => product.category === "men's clothing")
+  const electronics = products.find((product) => product.category === 'electronics')
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
       <div className={styles.heroCopy}>
@@ -19,13 +19,13 @@ function CatalogHero({ products }) {
           <span /> PILIHAN UNTUK SETIAP HARI
         </span>
         <h1 id="hero-title">
-          Beda gaya.
+          Serba ada.
           <br />
           Satu <span>RUPA.</span>
         </h1>
         <p>
-          Dari outfit andalan sampai barang esensial.
-          <br className={styles.desktopBreak} /> Temukan yang paling kamu, di sini.
+          Pakaian, perhiasan, sampai elektronik.
+          <br className={styles.desktopBreak} /> Beragam pilihan untuk keseharianmu.
         </p>
         <a href="#catalog" className={styles.explore}>
           Jelajahi koleksi <Icon name="bag" />
@@ -40,30 +40,30 @@ function CatalogHero({ products }) {
         <div className={styles.artGrid} />
         <span className={styles.artTop}>THE EVERYDAY EDIT</span>
         <span className={styles.sticker}>
-          PAKAI
+          PILIH
           <br />
           CARAMU.
         </span>
         <Icon name="sparkle" size={64} className={styles.sparkle} />
-        <div className={styles.jacketCard}>
-          {jacket ? (
-            <Link to={`/products/${jacket.id}`} aria-label={`Lihat ${jacket.title}`}>
-              <ProductImage src={jacket.image} alt={jacket.title} eager />
+        <div className={styles.mainProduct}>
+          {clothing ? (
+            <Link to={`/products/${clothing.id}`} aria-label={`Lihat ${clothing.title}`}>
+              <ProductImage src={clothing.image} alt={clothing.title} eager />
             </Link>
           ) : (
             <Icon name="shirt" size={120} />
           )}
-          <span>YOUR DAILY UNIFORM.</span>
+          <span>PILIHAN SEHARI-HARI.</span>
         </div>
-        <div className={styles.bagCard}>
-          {bag ? (
-            <Link to={`/products/${bag.id}`} aria-label={`Lihat ${bag.title}`}>
-              <ProductImage src={bag.image} alt={bag.title} eager />
+        <div className={styles.extraProduct}>
+          {electronics ? (
+            <Link to={`/products/${electronics.id}`} aria-label={`Lihat ${electronics.title}`}>
+              <ProductImage src={electronics.image} alt={electronics.title} eager />
             </Link>
           ) : (
             <Icon name="bag" size={80} />
           )}
-          <span>READY, SET, GO.</span>
+          <span>LENGKAPI KEBUTUHANMU.</span>
         </div>
         <span className={styles.artBottom}>GOOD FINDS. GREAT DAYS.</span>
       </div>
@@ -110,7 +110,7 @@ export function CatalogPage() {
       <CatalogHero products={products.data || []} />
       <div className={styles.categoryRibbon}>
         <Icon name="sparkle" />
-        <span>GAYA BEBAS. PILIHAN TANPA RIBET.</span>
+        <span>BANYAK PILIHAN. TANPA RIBET.</span>
         <Icon name="sparkle" />
         <span>DARI KEBUTUHAN, JADI FAVORIT.</span>
         <Icon name="sparkle" />
@@ -259,15 +259,15 @@ export function CatalogPage() {
       <section className={styles.bottomBanner}>
         <div>
           <span className="eyebrow">SESUAI SELERA. SESUAI KESEHARIAN.</span>
-          <h2>Detail kecil. Gaya yang besar.</h2>
-          <p>Lengkapi pilihanmu dengan perhiasan yang menarik perhatian.</p>
+          <h2>Lengkapi kebutuhan harianmu.</h2>
+          <p>Temukan perlengkapan elektronik yang sesuai kebutuhanmu.</p>
         </div>
         <Button
-          to="/?category=jewelery"
+          to="/?category=electronics"
           variant="dark"
           onClick={() => document.getElementById('catalog')?.scrollIntoView()}
         >
-          Jelajahi perhiasan
+          Jelajahi elektronik
         </Button>
       </section>
     </div>

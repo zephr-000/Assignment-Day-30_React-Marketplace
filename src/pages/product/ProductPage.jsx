@@ -145,7 +145,7 @@ function ProductContent({ product }) {
         <section className={styles.related}>
           <div className={styles.relatedHeading}>
             <div>
-              <span className="eyebrow">MASIH SATU GAYA</span>
+              <span className="eyebrow">PILIHAN DALAM KATEGORI INI</span>
               <h2>
                 Mungkin kamu juga suka<span>.</span>
               </h2>

@@ -41,6 +41,16 @@ Base URL default: `https://fakestoreapi.com`. Untuk menggantinya, salin `.env.ex
 - Loading, error, coba lagi, hasil kosong, dan halaman tidak ditemukan.
 - Layout desktop/mobile dan CSS Modules per komponen.
 
+## Fitur tambahan
+
+Selain fitur yang diminta dalam panduan, aplikasi menyediakan:
+
+- **Keranjang belanja:** menambah produk, mengubah jumlah, menghapus barang, dan menghitung total harga. Isi keranjang disimpan di `localStorage` agar tetap tersedia setelah reload. Keranjang belum mencakup checkout atau pembayaran.
+- **Pencarian dan pengurutan katalog:** mencari berdasarkan nama atau kategori, serta mengurutkan produk berdasarkan harga terendah, harga tertinggi, atau rating.
+- **Filter katalog tersimpan di URL:** kata pencarian, kategori, urutan, dan halaman aktif ikut tersimpan di URL, sehingga hasil yang sama bisa dibuka kembali atau dibagikan lewat tautan.
+- **Produk terkait:** halaman detail menampilkan hingga 4 produk lain dari kategori yang sama untuk membantu pengguna melihat pilihan serupa.
+- **Pencarian dan pagination di kelola produk:** mencari produk berdasarkan nama atau kategori, menampilkan 6 produk per halaman, dan menyediakan tombol reset pencarian. Pagination ini melengkapi pagination halaman utama yang diminta dalam panduan.
+
 ## Mencoba login dan register
 
 Akun demo publik Fake Store API:

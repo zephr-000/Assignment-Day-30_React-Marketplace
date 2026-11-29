@@ -124,8 +124,6 @@ src/
 - React Router: perpindahan halaman, parameter ID, dan protected route.
 - `map`, `filter`, dan `reduce`: menampilkan daftar, mencari produk, serta menghitung keranjang.
 
-Penjelasan alur: [docs/architecture.md](docs/architecture.md).
-
 ## Library
 
 | Library               | Kegunaan                             |

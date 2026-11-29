@@ -28,14 +28,14 @@ Base URL default: `https://fakestoreapi.com`. Untuk menggantinya, salin `.env.ex
 
 - Daftar produk, detail produk, dan pagination 8 produk per halaman.
 - Pencarian, filter kategori melalui endpoint API, dan urutan harga/rating.
-- Area seller untuk tambah, edit, dan hapus produk melalui API, dilengkapi validasi dan konfirmasi hapus.
+- Halaman kelola produk untuk tambah, edit, dan hapus produk melalui API, dilengkapi validasi dan konfirmasi hapus. Semua akun yang sudah login dapat mengaksesnya.
 - Halaman register dengan validasi kolom, email, dan konfirmasi password.
 - Login dengan username dan password dari API.
 - Token login disimpan di `sessionStorage`, sehingga sesi tetap ada saat reload pada tab yang sama.
 - Logout menghapus token dan menutup akses halaman pengguna.
 - Daftar pengguna dengan pagination 6 pengguna per halaman.
 - Detail pengguna yang menampilkan nama, username, email, telepon, dan alamat.
-- Protected routes untuk `/users`, `/users/:userId`, dan `/seller/products`.
+- Halaman `/users`, `/users/:userId`, dan `/seller/products` wajib login. Proteksi ini memeriksa token login, bukan role pengguna.
 - Keranjang dengan tambah, ubah jumlah, hapus, dan penyimpanan `localStorage`.
 - Loading, error, coba lagi, hasil kosong, dan halaman tidak ditemukan.
 - Layout desktop/mobile dan CSS Modules per komponen.
@@ -144,7 +144,7 @@ Fake Store API tidak menyimpan mutasi produk secara permanen. Aplikasi memperbar
 
 Beberapa POST dapat mengembalikan ID produk yang sama. Daftar kelola memakai `rowId` lokal sebagai pembeda baris agar edit/hapus hanya memengaruhi baris yang dipilih; request tetap memakai `id` dari respons API. ID lokal ini tidak dikirim ke server.
 
-Area seller dapat diakses setiap akun yang login sebagai latihan. API tidak menyediakan role seller atau kepemilikan produk, sehingga aplikasi tidak mengklaim menerapkan otorisasi seller pada backend.
+Fake Store API tidak menyediakan role seller atau kepemilikan produk. Tidak ada login seller terpisah: semua akun yang berhasil login dapat membuka halaman kelola produk. Nama `/seller/products` hanya alamat halaman latihan untuk tambah, edit, dan hapus produk, bukan penanda hak akses khusus seller. Pembatasan akses di aplikasi hanya memeriksa keberadaan token login di frontend.
 
 ## Batasan
 

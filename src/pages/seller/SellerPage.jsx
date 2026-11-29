@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../../features/auth/AuthContext.jsx'
 import { useProducts } from '../../features/products/ProductsContext.jsx'
-import { categoryLabel, formatPrice } from '../../features/products/productUtils.js'
+import { categoryLabel, formatPrice, selectProducts } from '../../features/products/productUtils.js'
 import { request, sendData } from '../../services/storeApi.js'
 import { Button } from '../../components/ui/Button.jsx'
 import { Feedback } from '../../components/ui/Feedback.jsx'
@@ -21,6 +21,10 @@ export function SellerPage() {
   const [message, setMessage] = useState('')
   const [deleteTarget, setDeleteTarget] = useState(null)
   const [deleting, setDeleting] = useState(false)
+  const [query, setQuery] = useState('')
+  const [page, setPage] = useState(1)
+
+  const selection = selectProducts(items || [], { query, page, pageSize: 6 })
 
   useEffect(() => {
     document.title = 'Kelola produk — RUPA Market'
@@ -77,6 +81,8 @@ export function SellerPage() {
           return [{ ...form, id: result.id, rowId }, ...currentItems]
         })
         setMessage('Produk berhasil ditambahkan ke daftar simulasi.')
+        setQuery('')
+        setPage(1)
       }
       closeForm()
     } catch (error) {
@@ -194,43 +200,106 @@ export function SellerPage() {
             onCancel={closeForm}
           />
         </>
-      ) : items.length === 0 ? (
-        <Feedback
-          title="Daftar produk kosong"
-          message="Tambahkan produk pertamamu melalui tombol Tambah produk."
-        />
       ) : (
-        <div className={styles.list}>
-          {items.map((product) => (
-            <article key={product.rowId} className={styles.product}>
-              <ProductImage src={product.image} alt={product.title} className={styles.image} />
-              <div className={styles.productInfo}>
-                <span>{categoryLabel(product.category)}</span>
-                <h2>{product.title}</h2>
-                <strong>{formatPrice(product.price)}</strong>
-              </div>
-              <div className={styles.actions}>
-                <Button
-                  variant="secondary"
-                  onClick={() => openForm(product)}
-                  disabled={deleting}
-                  aria-label={`Edit ${product.title}`}
-                >
-                  Edit
-                </Button>
-                <Button
-                  variant="secondary"
-                  className={styles.danger}
-                  onClick={() => confirmDelete(product)}
-                  disabled={deleting}
-                  aria-label={`Hapus ${product.title}`}
-                >
-                  Hapus
-                </Button>
-              </div>
-            </article>
-          ))}
-        </div>
+        <>
+          <div className={styles.toolbar}>
+            <div className={styles.search}>
+              <label htmlFor="seller-search">Cari produk</label>
+              <input
+                id="seller-search"
+                type="search"
+                placeholder="Cari nama atau kategori produk…"
+                value={query}
+                disabled={deleting}
+                onChange={(event) => {
+                  setQuery(event.target.value)
+                  setPage(1)
+                }}
+              />
+            </div>
+            {query && (
+              <Button
+                variant="secondary"
+                disabled={deleting}
+                onClick={() => {
+                  setQuery('')
+                  setPage(1)
+                }}
+              >
+                Reset pencarian
+              </Button>
+            )}
+          </div>
+          <p className={styles.resultSummary} role="status">
+            {selection.total
+              ? `Menampilkan ${selection.start + 1}–${selection.start + selection.items.length} dari ${selection.total} produk`
+              : 'Tidak ada produk untuk ditampilkan'}
+          </p>
+          {items.length === 0 ? (
+            <Feedback
+              title="Daftar produk kosong"
+              message="Tambahkan produk pertamamu melalui tombol Tambah produk."
+            />
+          ) : selection.total === 0 ? (
+            <Feedback
+              title="Produk tidak ditemukan"
+              message="Coba nama atau kategori lain, atau reset pencarian untuk melihat semua produk."
+            />
+          ) : (
+            <div className={styles.list}>
+              {selection.items.map((product) => (
+                <article key={product.rowId} className={styles.product}>
+                  <ProductImage src={product.image} alt={product.title} className={styles.image} />
+                  <div className={styles.productInfo}>
+                    <span>{categoryLabel(product.category)}</span>
+                    <h2>{product.title}</h2>
+                    <strong>{formatPrice(product.price)}</strong>
+                  </div>
+                  <div className={styles.actions}>
+                    <Button
+                      variant="secondary"
+                      onClick={() => openForm(product)}
+                      disabled={deleting}
+                      aria-label={`Edit ${product.title}`}
+                    >
+                      Edit
+                    </Button>
+                    <Button
+                      variant="secondary"
+                      className={styles.danger}
+                      onClick={() => confirmDelete(product)}
+                      disabled={deleting}
+                      aria-label={`Hapus ${product.title}`}
+                    >
+                      Hapus
+                    </Button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+          {selection.pageCount > 1 && (
+            <nav className={styles.pagination} aria-label="Halaman kelola produk">
+              <Button
+                variant="secondary"
+                disabled={selection.currentPage === 1 || deleting}
+                onClick={() => setPage(selection.currentPage - 1)}
+              >
+                Sebelumnya
+              </Button>
+              <span>
+                Halaman {selection.currentPage} dari {selection.pageCount}
+              </span>
+              <Button
+                variant="secondary"
+                disabled={selection.currentPage === selection.pageCount || deleting}
+                onClick={() => setPage(selection.currentPage + 1)}
+              >
+                Berikutnya
+              </Button>
+            </nav>
+          )}
+        </>
       )}
     </div>
   )

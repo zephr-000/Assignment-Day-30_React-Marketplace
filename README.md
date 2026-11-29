@@ -29,6 +29,7 @@ Base URL default: `https://fakestoreapi.com`. Untuk menggantinya, salin `.env.ex
 - Daftar produk, detail produk, dan pagination 8 produk per halaman.
 - Pencarian, filter kategori melalui endpoint API, dan urutan harga/rating.
 - Halaman kelola produk untuk tambah, edit, dan hapus produk melalui API, dilengkapi validasi dan konfirmasi hapus. Semua akun yang sudah login dapat mengaksesnya.
+- Pencarian berdasarkan nama atau kategori dan pagination 6 produk per halaman di halaman kelola produk.
 - Halaman register dengan validasi kolom, email, dan konfirmasi password.
 - Login dengan username dan password dari API.
 - Token login disimpan di `sessionStorage`, sehingga sesi tetap ada saat reload pada tab yang sama.
@@ -145,6 +146,8 @@ Penjelasan alur: [docs/architecture.md](docs/architecture.md).
 6. Jika request gagal, daftar tidak berubah dan input tetap tersedia untuk dicoba lagi.
 
 Jika login lewat tombol **Masuk** tanpa membuka halaman yang wajib login terlebih dahulu, tujuan awalnya adalah halaman **Pengguna**. Klik **Kelola produk** di navigasi untuk pindah ke halaman CRUD produk.
+
+Gunakan kolom **Cari produk** untuk mencari nama atau kategori, termasuk kategori berbahasa Indonesia seperti “elektronik” atau “pakaian pria”. Pencarian berlaku untuk seluruh daftar kelola, lalu hasilnya dibagi menjadi 6 produk per halaman. Tombol **Sebelumnya** dan **Berikutnya** berpindah halaman; **Reset pencarian** mengembalikan daftar lengkap. Mengubah pencarian kembali ke halaman pertama. Menambah produk juga mengosongkan pencarian dan membuka halaman pertama agar produk baru langsung terlihat.
 
 Fake Store API tidak menyimpan mutasi produk secara permanen. Aplikasi memperbarui daftar kelola setelah request berhasil, tetapi perubahan hanya berlaku selama halaman kelola terbuka. Kembali ke halaman lain atau reload akan mengembalikan daftar asli. Katalog dan keranjang tetap menggunakan data mereka sendiri, bukan hasil simulasi seller.
 

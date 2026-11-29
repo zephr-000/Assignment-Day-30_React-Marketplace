@@ -12,6 +12,7 @@ export function ProductsProvider({ children }) {
   )
 }
 
+// oxlint-disable-next-line react/only-export-components
 export function useProducts() {
   return useContext(ProductsContext)
 }

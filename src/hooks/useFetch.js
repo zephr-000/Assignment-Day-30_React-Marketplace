@@ -9,6 +9,7 @@ export function useFetch(path, token = '') {
 
   useEffect(() => {
     if (!path) {
+      // oxlint-disable-next-line react/set-state-in-effect
       setData(null)
       setLoading(false)
       setError('')

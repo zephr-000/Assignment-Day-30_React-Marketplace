@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 
 const CartContext = createContext(null)
-const CART_KEY = 'rupa-market:cart:v1'
+const CART_KEY = 'rupa-market:cart'
 
 function readCart() {
   try {
@@ -32,6 +32,7 @@ export function CartProvider({ children }) {
   useEffect(() => {
     try {
       localStorage.setItem(CART_KEY, JSON.stringify(items))
+      // oxlint-disable-next-line react/set-state-in-effect
       setStorageError(false)
     } catch {
       setStorageError(true)
@@ -89,6 +90,7 @@ export function CartProvider({ children }) {
   )
 }
 
+// oxlint-disable-next-line react/only-export-components
 export function useCart() {
   return useContext(CartContext)
 }

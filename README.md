@@ -63,9 +63,6 @@ Proteksi halaman berada di React. Request pengguna menyertakan header `Authoriza
 | `GET /products/:id`                | Detail produk       |
 | `GET /products/categories`         | Daftar kategori     |
 | `GET /products/category/:category` | Produk per kategori |
-| `POST /products`                   | Tambah produk       |
-| `PUT /products/:id`                | Edit produk         |
-| `DELETE /products/:id`             | Hapus produk        |
 | `POST /auth/login`                 | Login dan token     |
 | `POST /users`                      | Simulasi register   |
 | `GET /users`                       | Daftar pengguna     |

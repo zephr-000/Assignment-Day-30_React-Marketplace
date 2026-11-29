@@ -1,0 +1,121 @@
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 12px 20px;
+  border: var(--line);
+  background: white;
+  box-shadow: 3px 3px 0 var(--ink);
+  text-decoration: none;
+  font-family: var(--heading);
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+.button:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.button:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+.primary {
+  background: var(--yellow);
+}
+.dark {
+  background: var(--ink);
+  color: white;
+}
+.secondary {
+  background: white;
+}
+.button:disabled {
+  opacity: 0.45;
+  box-shadow: none;
+}
+.imageFallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  color: #666;
+  background: #f4f4f0;
+  font-size: 0.8rem;
+  text-align: center;
+}
+.feedback {
+  padding: 65px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  border: var(--line);
+  background: white;
+}
+.feedback h2 {
+  font-size: 1.6rem;
+}
+.feedback p {
+  max-width: 510px;
+  color: #5a5a5a;
+  line-height: 1.7;
+}
+.feedbackIcon {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  background: #ffd1bb;
+  border: var(--line);
+  transform: rotate(-5deg);
+}
+.skeletonGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.skeleton {
+  padding: 15px;
+  border: var(--line);
+  background: white;
+}
+.skeleton div {
+  height: 220px;
+  background: #eceae4;
+  animation: pulse 1.2s ease-in-out infinite alternate;
+}
+.skeleton span {
+  display: block;
+  height: 18px;
+  background: #eceae4;
+  margin-top: 16px;
+}
+.skeleton span:last-child {
+  width: 55%;
+}
+@keyframes pulse {
+  to {
+    opacity: 0.45;
+  }
+}
+@media (max-width: 900px) {
+  .skeletonGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 420px) {
+  .skeletonGrid {
+    gap: 12px;
+  }
+  .skeleton div {
+    height: 150px;
+  }
+}

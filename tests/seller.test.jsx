@@ -186,3 +186,24 @@ describe('Hapus produk', () => {
     expect(screen.getByRole('heading', { name: 'Produk B' })).toBeInTheDocument()
   })
 })
+
+describe('Navigasi seller', () => {
+  it('kembali ke halaman seller setelah login dari protected route', async () => {
+    const user = userEvent.setup()
+    const workingFetch = fetch
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((url, options) =>
+        new URL(url).pathname === '/auth/login'
+          ? Promise.resolve(new Response('{"token":"demo-token"}'))
+          : workingFetch(url, options),
+      ),
+    )
+    window.history.replaceState({}, '', '/seller/products')
+    render(<App />)
+    await user.click(screen.getByRole('button', { name: 'Isi akun demo' }))
+    await user.click(screen.getByRole('button', { name: 'Masuk', exact: true }))
+    expect(await screen.findByRole('heading', { name: 'Kelola produk.' })).toBeInTheDocument()
+    expect(window.location.pathname).toBe('/seller/products')
+  })
+})

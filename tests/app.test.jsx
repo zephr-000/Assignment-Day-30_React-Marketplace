@@ -94,3 +94,35 @@ describe('Alur belanja React', () => {
     ).toBeInTheDocument()
   })
 })
+
+describe('Endpoint kategori', () => {
+  it('mengambil kategori dengan spasi dari endpoint yang sesuai', async () => {
+    window.history.replaceState({}, '', '/?category=men%27s+clothing')
+    render(<App />)
+    await screen.findByText('Menampilkan 1–8 dari 9 produk · Pakaian pria')
+    const paths = fetch.mock.calls.map(([url]) => decodeURIComponent(new URL(url).pathname))
+    expect(paths).toContain("/products/category/men's clothing")
+  })
+
+  it('menampilkan error kategori dan mencoba endpoint yang sama saat retry', async () => {
+    const user = userEvent.setup()
+    const workingFetch = fetch
+    let failed = true
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((url, options) =>
+        new URL(url).pathname === '/products/category/electronics' && failed
+          ? Promise.resolve(new Response('', { status: 503 }))
+          : workingFetch(url, options),
+      ),
+    )
+    window.history.replaceState({}, '', '/?category=electronics')
+    render(<App />)
+    const alert = await screen.findByRole('alert')
+    expect(alert).toHaveTextContent('HTTP 503')
+    expect(screen.queryAllByRole('article')).toHaveLength(0)
+    failed = false
+    await user.click(within(alert).getByRole('button', { name: 'Coba lagi' }))
+    await waitFor(() => expect(screen.getAllByRole('article')).toHaveLength(2))
+  })
+})

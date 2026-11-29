@@ -12,9 +12,9 @@ export function CartPage() {
   const { items, count, total, updateQuantity, removeItem, storageError } = useCart()
 
   useEffect(() => {
-    document.title = 'Keranjang — RUPA Market'
+    document.title = 'Keranjang | RUPA Market'
   }, [])
-  
+
   return (
     <div className={`container ${styles.page}`}>
       <Link to="/" className={styles.back}>

@@ -93,7 +93,7 @@ function CatalogContent({ category }) {
     ...new Set((allProducts.data || []).map((product) => product.category)),
   ]
   useEffect(() => {
-    document.title = 'RUPA Market — Temukan rupa favoritmu'
+    document.title = 'RUPA Market | Temukan rupa favoritmu'
   }, [])
 
   function updateParam(key, value, replace = false) {

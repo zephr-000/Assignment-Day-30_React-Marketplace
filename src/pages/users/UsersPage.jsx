@@ -16,7 +16,7 @@ export function UsersPage() {
   const displayedUsers = users.slice((currentPage - 1) * 6, currentPage * 6)
 
   useEffect(() => {
-    document.title = 'Daftar pengguna — RUPA Market'
+    document.title = 'Daftar pengguna | RUPA Market'
   }, [])
 
   return (

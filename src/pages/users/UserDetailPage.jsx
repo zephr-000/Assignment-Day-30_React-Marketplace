@@ -11,7 +11,7 @@ function UserDetail({ userId }) {
   const { data: user, loading, error, retry } = useFetch('/users/' + userId, token)
 
   useEffect(() => {
-    document.title = 'Detail pengguna — RUPA Market'
+    document.title = 'Detail pengguna | RUPA Market'
   }, [])
 
   if (loading)

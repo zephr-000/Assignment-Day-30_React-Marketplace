@@ -27,7 +27,7 @@ export function SellerPage() {
   const selection = selectProducts(items || [], { query, page, pageSize: 6 })
 
   useEffect(() => {
-    document.title = 'Kelola produk — RUPA Market'
+    document.title = 'Kelola produk | RUPA Market'
   }, [])
 
   useEffect(() => {

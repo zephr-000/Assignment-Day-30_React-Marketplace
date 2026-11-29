@@ -18,7 +18,7 @@ export function RegisterPage() {
   const [success, setSuccess] = useState(false)
 
   useEffect(() => {
-    document.title = 'Daftar — RUPA Market'
+    document.title = 'Daftar | RUPA Market'
   }, [])
 
   function handleChange(event) {

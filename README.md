@@ -7,8 +7,7 @@ RUPA Market adalah toko yang menjual beraneka rupa barang, seperti pakaian, perh
 Gunakan Node.js 22.12+ atau Node.js 24 LTS.
 
 ```bash
-cd marketplace
-npm ci
+npm install
 npm run dev
 ```
 
@@ -165,16 +164,8 @@ Proteksi ini memeriksa keberadaan token di frontend, bukan memvalidasi keaslian 
 
 Tidak ada role atau login seller terpisah. Semua akun yang berhasil login dapat mengakses ketiga halaman tersebut. Halaman katalog, detail produk, dan keranjang dapat dibuka tanpa login.
 
-## Batasan
-
-Harga mengikuti nilai API dalam USD. Keranjang adalah simulasi lokal tanpa checkout atau pembayaran. Batas 99 barang per produk merupakan batas UI, bukan stok API.
-
-Project menggunakan BrowserRouter. Hosting perlu fallback ke `index.html` untuk route seperti `/products/1` atau `/users/1`. Vite dev dan preview mendukungnya.
-
 ## Repository
 
 https://github.com/zephr-000/Assignment-Day-30_React-Marketplace
-
-Riwayat lokal mempertahankan commit `initialize`. Perubahan awal yang sebelumnya belum di-commit dikelompokkan setelahnya berdasarkan bagian project. Penyederhanaan dan penambahan fitur selanjutnya dibuat dalam commit terpisah. Timestamp Git tidak diubah.
 
 Referensi API: https://fakestoreapi.com/docs

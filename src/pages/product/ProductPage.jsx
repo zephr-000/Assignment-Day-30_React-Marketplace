@@ -22,7 +22,7 @@ function ProductContent({ product }) {
     .filter((item) => item.category === product.category && item.id !== product.id)
     .slice(0, 4)
   useEffect(() => {
-    document.title = `${product.title} — RUPA Market`
+    document.title = `${product.title} | RUPA Market`
   }, [product.title])
   return (
     <>
@@ -166,7 +166,7 @@ function ProductContent({ product }) {
 function ProductDetails({ productId }) {
   const { data, loading, error, retry } = useFetch('/products/' + productId)
   useEffect(() => {
-    document.title = 'Detail produk — RUPA Market'
+    document.title = 'Detail produk | RUPA Market'
   }, [productId])
   return (
     <div className="container">

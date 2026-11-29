@@ -20,7 +20,7 @@ export function LoginPage() {
       : '/users'
 
   useEffect(() => {
-    document.title = 'Masuk — RUPA Market'
+    document.title = 'Masuk | RUPA Market'
   }, [])
 
   async function handleSubmit(event) {

@@ -4,7 +4,7 @@ import { Button } from '../../components/ui/Button.jsx'
 
 export function NotFoundPage() {
   useEffect(() => {
-    document.title = 'Halaman tidak ditemukan — RUPA Market'
+    document.title = 'Halaman tidak ditemukan | RUPA Market'
   }, [])
   return (
     <div className="container" style={{ paddingTop: 40 }}>

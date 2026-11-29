@@ -127,3 +127,62 @@ describe('Kelola produk', () => {
     expect(await screen.findByRole('heading', { name: 'Produk baru' })).toBeInTheDocument()
   })
 })
+
+describe('Hapus produk', () => {
+  it('tidak mengirim DELETE sebelum dikonfirmasi atau setelah dibatalkan', async () => {
+    const user = userEvent.setup()
+    await openSeller()
+    await user.click(screen.getByRole('button', { name: 'Hapus Produk uji 1' }))
+    const confirmation = screen.getByRole('region', { name: 'Konfirmasi hapus' })
+    expect(confirmation).toHaveTextContent('Produk uji 1')
+    expect(mutationCalls()).toHaveLength(0)
+    await user.click(within(confirmation).getByRole('button', { name: 'Batal hapus' }))
+    expect(screen.queryByRole('region', { name: 'Konfirmasi hapus' })).not.toBeInTheDocument()
+    expect(screen.getAllByRole('article')).toHaveLength(3)
+    expect(mutationCalls()).toHaveLength(0)
+  })
+
+  it('mengirim DELETE sesuai ID dan hanya menghapus produk terpilih', async () => {
+    const user = userEvent.setup()
+    await openSeller()
+    await user.click(screen.getByRole('button', { name: 'Hapus Produk uji 2' }))
+    await user.click(screen.getByRole('button', { name: 'Ya, hapus produk' }))
+    await waitFor(() => expect(screen.getAllByRole('article')).toHaveLength(2))
+    expect(screen.queryByRole('heading', { name: 'Produk uji 2' })).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Produk uji 1' })).toBeInTheDocument()
+    const [url, options] = mutationCalls()[0]
+    expect(new URL(url).pathname).toBe('/products/2')
+    expect(options.method).toBe('DELETE')
+    expect(options.headers.Authorization).toBe('Bearer demo-token')
+  })
+
+  it('tidak menghapus daftar saat server gagal dan bisa mencoba ulang', async () => {
+    const user = userEvent.setup()
+    await openSeller()
+    failMutation = true
+    await user.click(screen.getByRole('button', { name: 'Hapus Produk uji 1' }))
+    await user.click(screen.getByRole('button', { name: 'Ya, hapus produk' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('HTTP 500')
+    expect(screen.getAllByRole('article')).toHaveLength(3)
+    failMutation = false
+    await user.click(screen.getByRole('button', { name: 'Ya, hapus produk' }))
+    await waitFor(() => expect(screen.getAllByRole('article')).toHaveLength(2))
+  })
+
+  it('menghapus satu produk baru dengan ID respons yang sama', async () => {
+    const user = userEvent.setup()
+    await openSeller()
+    for (const title of ['Produk A', 'Produk B']) {
+      await user.click(screen.getByRole('button', { name: 'Tambah produk' }))
+      await fillProduct(user, title)
+      await user.click(screen.getByRole('button', { name: 'Simpan produk' }))
+      await screen.findByRole('heading', { name: title })
+    }
+    await user.click(screen.getByRole('button', { name: 'Hapus Produk A' }))
+    await user.click(screen.getByRole('button', { name: 'Ya, hapus produk' }))
+    await waitFor(() =>
+      expect(screen.queryByRole('heading', { name: 'Produk A' })).not.toBeInTheDocument(),
+    )
+    expect(screen.getByRole('heading', { name: 'Produk B' })).toBeInTheDocument()
+  })
+})

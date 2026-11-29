@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { useAuth } from '../../features/auth/AuthContext.jsx'
 import { useProducts } from '../../features/products/ProductsContext.jsx'
 import { categoryLabel, formatPrice } from '../../features/products/productUtils.js'
-import { sendData } from '../../services/storeApi.js'
+import { request, sendData } from '../../services/storeApi.js'
 import { Button } from '../../components/ui/Button.jsx'
 import { Feedback } from '../../components/ui/Feedback.jsx'
 import { ProductImage } from '../../components/ui/ProductImage.jsx'
@@ -19,6 +19,8 @@ export function SellerPage() {
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
+  const [deleteTarget, setDeleteTarget] = useState(null)
+  const [deleting, setDeleting] = useState(false)
 
   useEffect(() => {
     document.title = 'Kelola produk — RUPA Market'
@@ -35,6 +37,7 @@ export function SellerPage() {
   ]
 
   function openForm(product = null) {
+    setDeleteTarget(null)
     setEditingProduct(product)
     setShowForm(true)
     setError('')
@@ -83,6 +86,32 @@ export function SellerPage() {
     }
   }
 
+  function confirmDelete(product) {
+    setDeleteTarget(product)
+    setError('')
+    setMessage('')
+    window.scrollTo(0, 0)
+  }
+
+  async function deleteProduct() {
+    setDeleting(true)
+    setError('')
+
+    try {
+      await request('/products/' + deleteTarget.id, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${token}` },
+      })
+      setItems((currentItems) => currentItems.filter((item) => item.rowId !== deleteTarget.rowId))
+      setDeleteTarget(null)
+      setMessage('Produk berhasil dihapus dari daftar simulasi.')
+    } catch (error) {
+      setError(error.message)
+    } finally {
+      setDeleting(false)
+    }
+  }
+
   return (
     <div className={`container ${styles.page}`}>
       <Link to="/" className={styles.back}>
@@ -96,14 +125,14 @@ export function SellerPage() {
           </h1>
         </div>
         {!showForm && (
-          <Button onClick={() => openForm()} disabled={products.loading || !items}>
+          <Button onClick={() => openForm()} disabled={products.loading || !items || deleting}>
             Tambah produk
           </Button>
         )}
       </div>
       <p className={styles.note}>
-        Fake Store API tidak menyimpan perubahan produk. Hasil tambah dan edit hanya tampil di
-        daftar kelola selama halaman ini terbuka. Katalog tetap memakai data asli server;
+        Fake Store API tidak menyimpan perubahan produk. Hasil tambah, edit, dan hapus hanya tampil
+        di daftar kelola selama halaman ini terbuka. Katalog tetap memakai data asli server;
         meninggalkan atau memuat ulang halaman ini akan mengembalikan daftar asli.
       </p>
       {message && (
@@ -115,6 +144,27 @@ export function SellerPage() {
         <p className={styles.error} role="alert">
           {error}
         </p>
+      )}
+      {deleteTarget && (
+        <section className={styles.confirmation} aria-label="Konfirmasi hapus">
+          <h2>Hapus produk ini?</h2>
+          <p>{deleteTarget.title} akan dihapus dari daftar simulasi ini.</p>
+          <div className={styles.actions}>
+            <Button className={styles.danger} onClick={deleteProduct} disabled={deleting}>
+              {deleting ? 'Menghapus…' : 'Ya, hapus produk'}
+            </Button>
+            <Button
+              variant="secondary"
+              onClick={() => {
+                setDeleteTarget(null)
+                setError('')
+              }}
+              disabled={deleting}
+            >
+              Batal hapus
+            </Button>
+          </div>
+        </section>
       )}
       {products.error ? (
         <Feedback
@@ -163,9 +213,19 @@ export function SellerPage() {
                 <Button
                   variant="secondary"
                   onClick={() => openForm(product)}
+                  disabled={deleting}
                   aria-label={`Edit ${product.title}`}
                 >
                   Edit
+                </Button>
+                <Button
+                  variant="secondary"
+                  className={styles.danger}
+                  onClick={() => confirmDelete(product)}
+                  disabled={deleting}
+                  aria-label={`Hapus ${product.title}`}
+                >
+                  Hapus
                 </Button>
               </div>
             </article>

@@ -17,7 +17,6 @@ Buka alamat yang muncul di terminal. API, foto produk, dan Google Fonts membutuh
 ```bash
 npm run build
 npm run preview
-npm test
 npm run lint
 npm run format
 npm run format:check
@@ -113,7 +112,7 @@ src/
 └── main.jsx
 ```
 
-`pages` berisi tampilan halaman, `components` berisi UI yang dipakai ulang, dan `features` berisi state bersama untuk auth, produk, serta keranjang. File CSS Module diletakkan di samping komponen pemiliknya. Pengujian ada di folder `tests/`, terpisah dari kode aplikasi.
+`pages` berisi tampilan halaman, `components` berisi UI yang dipakai ulang, dan `features` berisi state bersama untuk auth, produk, serta keranjang. File CSS Module diletakkan di samping komponen pemiliknya.
 
 ## Konsep React yang digunakan
 
@@ -128,16 +127,13 @@ Penjelasan alur: [docs/architecture.md](docs/architecture.md).
 
 ## Library
 
-| Library                                     | Kegunaan                             |
-| ------------------------------------------- | ------------------------------------ |
-| React dan React DOM                         | Membuat komponen dan mengelola state |
-| React Router DOM                            | Routing                              |
-| Vite dan plugin React                       | Dev server dan build                 |
-| CSS Modules                                 | Styling per komponen melalui Vite    |
-| Oxlint dan Prettier                         | Pemeriksaan dan format kode          |
-| Vitest                                      | Menjalankan pengujian                |
-| Testing Library React, User Event, Jest DOM | Menguji interaksi React              |
-| jsdom                                       | DOM untuk pengujian tanpa browser    |
+| Library               | Kegunaan                             |
+| --------------------- | ------------------------------------ |
+| React dan React DOM   | Membuat komponen dan mengelola state |
+| React Router DOM      | Routing                              |
+| Vite dan plugin React | Dev server dan build                 |
+| CSS Modules           | Styling per komponen melalui Vite    |
+| Oxlint dan Prettier   | Pemeriksaan dan format kode          |
 
 ## Mencoba kelola produk
 
@@ -158,8 +154,6 @@ Area seller dapat diakses setiap akun yang login sebagai latihan. API tidak meny
 Harga mengikuti nilai API dalam USD. Keranjang adalah simulasi lokal tanpa checkout atau pembayaran. Batas 99 barang per produk merupakan batas UI, bukan stok API.
 
 Project menggunakan BrowserRouter. Hosting perlu fallback ke `index.html` untuk route seperti `/products/1` atau `/users/1`. Vite dev dan preview mendukungnya.
-
-Pengujian otomatis menggunakan mock request, termasuk login/register, protected routes, daftar/detail pengguna, katalog, keranjang, serta POST/PUT/DELETE produk. Test tersebut tidak membuktikan koneksi atau tampilan pada browser nyata. Pemeriksaan visual desktop/mobile dan uji mutasi langsung ke server belum dilakukan pada revisi ini. Tes otomatis memeriksa metode HTTP, endpoint, payload, respons gagal, dan hasil interaksi memakai mock API.
 
 ## Repository
 

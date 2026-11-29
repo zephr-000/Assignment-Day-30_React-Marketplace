@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import App from '../src/app/App.jsx'
@@ -10,6 +10,12 @@ beforeEach(() => {
     vi.fn(async (url) => {
       const path = new URL(url).pathname
       if (path === '/products/categories') return new Response(JSON.stringify(categories))
+      if (path.startsWith('/products/category/')) {
+        const category = decodeURIComponent(path.slice('/products/category/'.length))
+        return new Response(
+          JSON.stringify(products.filter((product) => product.category === category)),
+        )
+      }
       if (path === '/products') return new Response(JSON.stringify(products))
       const id = Number(path.split('/').pop())
       return new Response(JSON.stringify(products.find((item) => item.id === id) || null))
@@ -27,7 +33,11 @@ describe('Alur belanja React', () => {
     expect(screen.getByText('Menampilkan 9–11 dari 11 produk')).toBeInTheDocument()
     const filter = screen.getByRole('group', { name: 'Filter kategori' })
     await user.click(within(filter).getByRole('button', { name: 'Elektronik' }))
-    expect(screen.getAllByRole('article')).toHaveLength(2)
+    await waitFor(() => expect(screen.getAllByRole('article')).toHaveLength(2))
+    expect(fetch).toHaveBeenCalledWith(
+      expect.stringContaining('/products/category/electronics'),
+      expect.any(Object),
+    )
     expect(window.location.search).not.toContain('page=2')
     await user.type(screen.getByRole('searchbox', { name: 'Cari produk' }), 'tidak-ada')
     expect(screen.getByRole('heading', { name: 'Belum ketemu yang pas?' })).toBeInTheDocument()

@@ -3,11 +3,18 @@ import { request } from '../services/storeApi.js'
 
 export function useFetch(path, token = '') {
   const [data, setData] = useState(null)
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(Boolean(path))
   const [error, setError] = useState('')
   const [reload, setReload] = useState(0)
 
   useEffect(() => {
+    if (!path) {
+      setData(null)
+      setLoading(false)
+      setError('')
+      return
+    }
+
     const controller = new AbortController()
 
     async function fetchData() {

@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { useFetch } from '../../hooks/useFetch.js'
 import { useSearchParams, Link } from 'react-router-dom'
 import { useProducts } from '../../features/products/ProductsContext.jsx'
 import { categoryLabel, selectProducts } from '../../features/products/productUtils.js'
@@ -71,11 +72,13 @@ function CatalogHero({ products }) {
   )
 }
 
-export function CatalogPage() {
-  const { products, categories } = useProducts()
+function CatalogContent({ category }) {
+  const { products: allProducts, categories } = useProducts()
+  const categoryPath = category ? '/products/category/' + encodeURIComponent(category) : null
+  const categoryProducts = useFetch(categoryPath)
+  const products = category ? categoryProducts : allProducts
   const [params, setParams] = useSearchParams()
   const query = params.get('q') || ''
-  const category = params.get('category') || ''
   const requestedSort = params.get('sort') || 'default'
   const sort = ['default', 'price-asc', 'price-desc', 'rating'].includes(requestedSort)
     ? requestedSort
@@ -87,7 +90,7 @@ export function CatalogPage() {
     page: params.get('page'),
   })
   const categoryOptions = categories.data || [
-    ...new Set((products.data || []).map((product) => product.category)),
+    ...new Set((allProducts.data || []).map((product) => product.category)),
   ]
   useEffect(() => {
     document.title = 'RUPA Market — Temukan rupa favoritmu'
@@ -107,7 +110,7 @@ export function CatalogPage() {
 
   return (
     <div className="container">
-      <CatalogHero products={products.data || []} />
+      <CatalogHero products={allProducts.data || []} />
       <div className={styles.categoryRibbon}>
         <Icon name="sparkle" />
         <span>BANYAK PILIHAN. TANPA RIBET.</span>
@@ -272,4 +275,10 @@ export function CatalogPage() {
       </section>
     </div>
   )
+}
+
+export function CatalogPage() {
+  const [params] = useSearchParams()
+  const category = params.get('category') || ''
+  return <CatalogContent key={category} category={category} />
 }

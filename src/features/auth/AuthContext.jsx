@@ -6,7 +6,7 @@ const TOKEN_KEY = 'rupa-market:token'
 
 function readToken() {
   try {
-    return sessionStorage.getItem(TOKEN_KEY) || ''
+    return localStorage.getItem(TOKEN_KEY) || ''
   } catch {
     return ''
   }
@@ -18,8 +18,9 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     try {
-      if (token) sessionStorage.setItem(TOKEN_KEY, token)
-      else sessionStorage.removeItem(TOKEN_KEY)
+      if (token) localStorage.setItem(TOKEN_KEY, token)
+      else localStorage.removeItem(TOKEN_KEY)
+      // oxlint-disable-next-line react/set-state-in-effect
       setSessionSaved(true)
     } catch {
       setSessionSaved(false)
@@ -46,6 +47,7 @@ export function AuthProvider({ children }) {
   )
 }
 
-export function useAuth() {
+// oxlint-disable-next-line react/only-export-components
+export const useAuth = () => {
   return useContext(AuthContext)
 }

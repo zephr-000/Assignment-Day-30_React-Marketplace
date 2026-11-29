@@ -23,10 +23,13 @@ export function StoreLayout() {
   const { token, logout, sessionSaved } = useAuth()
   const [menuOpen, setMenuOpen] = useState(false)
   const location = useLocation()
+
   useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect
     setMenuOpen(false)
     window.scrollTo(0, 0)
   }, [location.pathname])
+
   return (
     <>
       <a className={styles.skip} href="#main">
@@ -66,7 +69,11 @@ export function StoreLayout() {
             <NavLink to="/seller/products" onClick={() => setMenuOpen(false)}>
               Kelola produk
             </NavLink>
-            <NavLink to="/users" onClick={() => setMenuOpen(false)}>
+            <NavLink
+              to="/users"
+              onClick={() => setMenuOpen(false)}
+              className={({ isActive }) => (isActive ? styles.active : '')}
+            >
               Pengguna
             </NavLink>
           </nav>
@@ -139,7 +146,7 @@ export function StoreLayout() {
           </div>
         </div>
         <div className={`container ${styles.footerBottom}`}>
-          <span>© {new Date().getFullYear()} RUPA Market</span>
+          <span>© 2026 RUPA Market</span>
           <span>Proyek pembelajaran · Katalog dari Fake Store API · Harga USD</span>
         </div>
       </footer>

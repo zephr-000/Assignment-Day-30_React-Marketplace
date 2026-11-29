@@ -10,9 +10,11 @@ import styles from './CartPage.module.css'
 
 export function CartPage() {
   const { items, count, total, updateQuantity, removeItem, storageError } = useCart()
+
   useEffect(() => {
     document.title = 'Keranjang — RUPA Market'
   }, [])
+  
   return (
     <div className={`container ${styles.page}`}>
       <Link to="/" className={styles.back}>
@@ -98,13 +100,6 @@ export function CartPage() {
               <strong>{formatPrice(total)}</strong>
             </div>
             <p>Harga dalam USD. Belum termasuk ongkos kirim atau pajak.</p>
-            <div className={styles.demoNote}>
-              <strong>Keranjang simulasi</strong>
-              <p>
-                Produk tersimpan di browser ini. Pembayaran dan pemesanan belum tersedia pada proyek
-                ini.
-              </p>
-            </div>
             <Button to="/" className={styles.continue}>
               Lanjut jelajah
             </Button>

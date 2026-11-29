@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { useAuth } from '../../features/auth/AuthContext.jsx'
 import { useCart } from '../../features/cart/CartContext.jsx'
 import { Icon } from '../ui/Icon.jsx'
 import styles from './StoreLayout.module.css'
@@ -13,13 +14,13 @@ export function Brand() {
       <span>
         RUPA<span className={styles.brandSmall}>MARKET</span>
       </span>
-      <span className={styles.brandDot}>®</span>
     </Link>
   )
 }
 
 export function StoreLayout() {
   const { count, notice } = useCart()
+  const { token, logout, sessionSaved } = useAuth()
   const [menuOpen, setMenuOpen] = useState(false)
   const location = useLocation()
   useEffect(() => {
@@ -62,8 +63,20 @@ export function StoreLayout() {
             <Link to="/?category=electronics" onClick={() => setMenuOpen(false)}>
               Elektronik
             </Link>
+            <NavLink to="/users" onClick={() => setMenuOpen(false)}>
+              Pengguna
+            </NavLink>
           </nav>
           <div className={styles.headerActions}>
+            {token ? (
+              <button className={styles.authLink} onClick={logout}>
+                Keluar
+              </button>
+            ) : (
+              <Link className={styles.authLink} to="/login">
+                Masuk
+              </Link>
+            )}
             <Link to="/cart" className={styles.cart} aria-label={`Keranjang, ${count} barang`}>
               <Icon name="bag" />
               <span className={styles.cartLabel}>Keranjang</span>
@@ -81,6 +94,12 @@ export function StoreLayout() {
           </div>
         </div>
       </header>
+      {token && !sessionSaved && (
+        <p className={styles.sessionNote} role="status">
+          Sesi login hanya berlaku sampai halaman dimuat ulang karena penyimpanan browser tidak
+          tersedia.
+        </p>
+      )}
       <main id="main" tabIndex={-1}>
         <Outlet />
       </main>
@@ -89,7 +108,7 @@ export function StoreLayout() {
           <div>
             <Brand />
             <p>
-              Gaya kamu. Pilihan kamu.
+              Beragam kebutuhan. Banyak pilihan.
               <br />
               Temukan yang pas untuk keseharianmu.
             </p>

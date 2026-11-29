@@ -269,3 +269,58 @@
     gap: 8px;
   }
 }
+
+.authLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 9px 12px;
+  background: var(--yellow);
+  border: var(--line);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.sessionNote {
+  padding: 12px 24px;
+  background: #fff8d7;
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+@media (min-width: 821px) and (max-width: 1120px) {
+  .headerInner {
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    padding-block: 16px;
+  }
+  .nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 28px;
+  }
+  .headerActions {
+    margin-left: auto;
+  }
+}
+@media (max-width: 390px) {
+  .authLink {
+    padding-inline: 8px;
+    font-size: 0.75rem;
+  }
+  .headerInner {
+    gap: 8px;
+  }
+  .brandIcon {
+    width: 36px;
+    height: 36px;
+  }
+  .cart {
+    padding-inline: 8px;
+  }
+  .brand {
+    font-size: 1.35rem;
+  }
+}

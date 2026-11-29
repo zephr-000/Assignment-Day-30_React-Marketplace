@@ -28,10 +28,13 @@ export async function request(path, options = {}) {
   }
 }
 
-export function sendData(path, data) {
+export function sendData(path, data, method = 'POST', token = '') {
   return request(path, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    method,
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
     body: JSON.stringify(data),
   })
 }

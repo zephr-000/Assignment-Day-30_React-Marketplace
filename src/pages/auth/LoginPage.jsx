@@ -14,7 +14,10 @@ export function LoginPage() {
   const [error, setError] = useState('')
 
   const requestedPage = location.state?.from || '/users'
-  const nextPage = requestedPage.startsWith('/users') ? requestedPage : '/users'
+  const nextPage =
+    requestedPage.startsWith('/users') || requestedPage.startsWith('/seller/')
+      ? requestedPage
+      : '/users'
 
   useEffect(() => {
     document.title = 'Masuk — RUPA Market'
@@ -53,7 +56,9 @@ export function LoginPage() {
       <section className={styles.card}>
         <span className="eyebrow">SELAMAT DATANG KEMBALI</span>
         <h1>Masuk ke RUPA.</h1>
-        <p className={styles.description}>Masuk untuk melihat daftar dan detail pengguna.</p>
+        <p className={styles.description}>
+          Masuk untuk mengelola produk serta melihat daftar dan detail pengguna.
+        </p>
         {location.state?.from && (
           <p className={styles.note}>Kamu perlu login untuk membuka halaman tersebut.</p>
         )}

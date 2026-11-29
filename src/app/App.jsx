@@ -1,3 +1,4 @@
+import { SellerPage } from '../pages/seller/SellerPage.jsx'
 import { AuthProvider } from '../features/auth/AuthContext.jsx'
 import { ProtectedRoute } from '../features/auth/ProtectedRoute.jsx'
 import { LoginPage } from '../pages/auth/LoginPage.jsx'
@@ -27,6 +28,7 @@ export default function App() {
                 <Route path="login" element={<LoginPage />} />
                 <Route path="register" element={<RegisterPage />} />
                 <Route element={<ProtectedRoute />}>
+                  <Route path="seller/products" element={<SellerPage />} />
                   <Route path="users" element={<UsersPage />} />
                   <Route path="users/:userId" element={<UserDetailPage />} />
                 </Route>

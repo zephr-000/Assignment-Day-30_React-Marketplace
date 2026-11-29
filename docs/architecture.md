@@ -1,51 +1,39 @@
 # Alur kode RUPA Market
 
-## Data produk
+Mulai membaca dari `src/app/App.jsx`. File ini memasang Context dan menentukan halaman untuk setiap URL.
 
-`main.jsx` memasang `App`, lalu `App` menyediakan router, `ProductsProvider`, dan `CartProvider` bagi seluruh halaman. `StoreLayout` memberi kerangka navbar, area konten melalui `Outlet`, footer, serta notifikasi keranjang.
+## Mengambil data
 
-`ProductsProvider` memanggil `useAsyncResource` untuk daftar produk dan kategori. Hook ini mengatur loading/data/error, membatalkan request yang sudah tidak relevan, dan menyediakan fungsi retry. `storeApi.js` bertanggung jawab atas URL endpoint, timeout 15 detik, HTTP error, parsing JSON, dan validasi data.
+`storeApi.js` menyediakan `request` untuk mengambil data dan `sendData` untuk mengirim form. Keduanya memakai Fetch API bawaan browser.
 
-Data katalog dibagikan lewat Context agar perpindahan halaman tidak mengambil ulang daftar produk. Data detail tetap diambil melalui endpoint detail menggunakan ID dari route. Produk terkait disaring dari katalog yang sudah tersedia. Request daftar dan kategori terpisah sehingga kegagalan kategori tidak memblokir katalog; jika memungkinkan, label kategori diambil dari produk yang berhasil dimuat.
+`useFetch('/products')` memanggil request saat komponen tampil. Hook menyimpan tiga state: `data`, `loading`, dan `error`. Fungsi `retry` meminta data lagi. AbortController membatalkan request ketika komponen ditinggalkan, sehingga respons lama tidak menimpa tampilan baru.
 
-## Filter dan pagination
+`ProductsContext` membagikan katalog dan kategori ke halaman katalog serta detail. Detail produk mengambil data sendiri berdasarkan ID di URL. Komponen detail diberi key ID agar state jumlah dan hasil request direset saat membuka produk lain.
 
-`CatalogPage` membaca query string lewat `useSearchParams`:
+## Mencari produk
 
-- `q`: pencarian nama/kategori.
-- `category`: nilai kategori asli dari API.
-- `sort`: `default`, `price-asc`, `price-desc`, atau `rating`.
-- `page`: nomor halaman, mulai dari 1.
+`CatalogPage` membaca pencarian, kategori, urutan, dan nomor halaman dari URL. `selectProducts` menyaring produk dengan `filter`, mengurutkan dengan `sort`, lalu mengambil bagian halaman dengan `slice`.
 
-`selectProducts` menjalankan filter, sort, kemudian slice halaman. Urutan ini penting agar jumlah halaman sesuai hasil pencarian. Perubahan filter/pencarian/urutan menghapus parameter halaman. Halaman di luar jangkauan dibatasi ke rentang hasil yang tersedia. Nilai asli respons API tidak dimutasi.
+Mengubah filter mengembalikan halaman ke awal. URL menyimpan pilihan tersebut agar tombol kembali dan tautan yang dibagikan tetap berguna.
 
-## Detail produk
+## Login dan register
 
-Route `/products/:productId` membuat loader dengan `useCallback`, sehingga hook mengambil ulang detail ketika ID berubah. Hook tidak menampilkan detail produk sebelumnya selama request baru berjalan. AbortController mencegah respons lama menimpa halaman terbaru.
+`LoginPage` menyimpan username dan password dengan `useState`. Saat form dikirim, fungsi `login` pada `AuthContext` meminta token dari API. Token disimpan di state dan sessionStorage. Password hanya dipakai untuk request form.
 
-`ProductContent` diberi key berdasarkan ID produk agar state jumlah kembali ke 1 untuk produk lain. Deskripsi dan rating berasal dari API. Gambar memakai `object-fit: contain` serta fallback jika URL gambar gagal dimuat.
+`ProtectedRoute` memeriksa token. Jika belum login, pengguna diarahkan ke `/login`. Setelah login berhasil, pengguna kembali ke halaman pengguna yang sebelumnya diminta.
+
+`RegisterPage` memeriksa input lalu mengirim data ke `/users`. Karena API tidak menyimpan akun baru, halaman sukses menjelaskan batasan itu dan menyediakan tautan login dengan akun demo.
+
+`UsersPage` meminta `/users`, sedangkan `UserDetailPage` meminta `/users/:id`. Keduanya memakai `useFetch` dengan token. Field password dari respons user tidak dimasukkan ke tampilan.
 
 ## Keranjang
 
-`CartContext` membagikan item, jumlah total, subtotal, dispatch, dan fungsi `addItem`. Reducer menyimpan perubahan secara immutable:
+`CartContext` menggunakan `useState` untuk daftar barang. `addItem` menambah produk atau menaikkan jumlah produk yang sudah ada. `updateQuantity` mengubah jumlah, sedangkan `removeItem` menghapus produk dengan `filter`.
 
-- `add`: gabungkan produk dengan ID yang sama.
-- `quantity`: ubah jumlah dalam rentang 1–99.
-- `remove`: hapus satu produk.
-- `clear`: kosongkan keranjang; belum diekspos sebagai aksi UI.
+Setiap perubahan membuat array baru agar React memperbarui tampilan. Jumlah barang dan total harga dihitung dengan `reduce`. Effect menyimpan daftar ke localStorage supaya keranjang bertahan saat reload.
 
-Effect menyimpan cart ke `localStorage`. Inisialisasi memvalidasi data tersimpan dan membuang item rusak atau duplikat. Jika penyimpanan browser ditolak, halaman keranjang memberitahu bahwa data tidak akan bertahan setelah reload.
+## Tampilan
 
-Context dipakai untuk state yang diperlukan beberapa halaman. State lokal tetap dipakai untuk menu mobile, jumlah yang dipilih di detail, dan error gambar. Tidak semua state perlu dimasukkan ke Context.
+CSS Modules mengatur gaya masing-masing halaman atau komponen. `global.css` hanya berisi font, warna, reset, container, dan utilitas kecil.
 
-## Styling
-
-`styles/global.css` menyimpan font, warna, border, shadow, reset, container, serta utilitas kecil. CSS Modules di samping setiap komponen mengisolasi nama class agar gaya tidak saling menimpa. Class aktif berasal dari state/props untuk kategori, pagination, nav, dan menu mobile.
-
-Identitas visual diadaptasi dari assignment sebelumnya. Konten, label navigasi, struktur halaman, dan perilaku disesuaikan dengan marketplace dan data API. Data buku, profil penulis, diskon statis, dan klaim pembelian dari referensi tidak dibawa ke aplikasi ini.
-
-## Memperluas aplikasi
-
-Jika nanti mengerjakan milestone authentication, tempatkan domain auth di `features/auth/`, akses endpoint pada service, dan halaman form di `pages/auth/`. Protected route frontend merupakan kontrol navigasi; perlindungan data sebenarnya tetap membutuhkan validasi server.
-
-Jika menambahkan CRUD seller, pisahkan state perubahan lokal dari katalog API dan jelaskan bahwa mutasi Fake Store API bersifat simulasi. Jangan menampilkan pesan “tersimpan permanen” untuk endpoint tersebut.
+Class aktif ditentukan dari state, misalnya kategori terpilih, halaman aktif, dan menu mobile yang sedang terbuka. Komponen seperti Button, ProductCard, dan Feedback dipakai ulang supaya tampilannya konsisten.

@@ -63,6 +63,9 @@ Proteksi halaman berada di React. Request pengguna menyertakan header `Authoriza
 | `GET /products/:id`                | Detail produk       |
 | `GET /products/categories`         | Daftar kategori     |
 | `GET /products/category/:category` | Produk per kategori |
+| `POST /products`                   | Tambah produk       |
+| `PUT /products/:id`                | Edit produk         |
+| `DELETE /products/:id`             | Hapus produk        |
 | `POST /auth/login`                 | Login dan token     |
 | `POST /users`                      | Simulasi register   |
 | `GET /users`                       | Daftar pengguna     |
@@ -134,11 +137,14 @@ Penjelasan alur: [docs/architecture.md](docs/architecture.md).
 
 ## Mencoba kelola produk
 
-1. Klik **Kelola produk** pada navigasi. Jika belum login, masuk dengan akun demo terlebih dahulu.
-2. Klik **Tambah produk**, isi nama, harga USD, kategori, URL gambar, dan deskripsi, lalu simpan.
-3. Klik **Edit** pada suatu produk. Form menampilkan data lama dan mengirim PUT setelah disimpan.
-4. Klik **Hapus**, lalu konfirmasi **Ya, hapus produk**. Membatalkan konfirmasi tidak mengirim request DELETE.
-5. Jika request gagal, daftar tidak berubah dan input tetap tersedia untuk dicoba lagi.
+1. Klik **Kelola produk** di navigasi bagian atas, di antara **Elektronik** dan **Pengguna**. Pada layar kecil, buka tombol menu terlebih dahulu untuk melihat tautan tersebut.
+2. Jika belum login, aplikasi mengarahkan ke halaman login. Klik **Isi akun demo**, lalu **Masuk**. Setelah berhasil, aplikasi otomatis membuka `/seller/products`. Jika sudah login, tautan **Kelola produk** langsung membuka halaman tersebut.
+3. Klik **Tambah produk**, isi nama, harga USD, kategori, URL gambar, dan deskripsi, lalu simpan. Form mengirim `POST /products`.
+4. Klik **Edit** pada suatu produk. Form menampilkan data lama dan mengirim `PUT /products/:id` setelah disimpan.
+5. Klik **Hapus**, lalu konfirmasi **Ya, hapus produk** untuk mengirim `DELETE /products/:id`. Membatalkan konfirmasi tidak mengirim request.
+6. Jika request gagal, daftar tidak berubah dan input tetap tersedia untuk dicoba lagi.
+
+Jika login lewat tombol **Masuk** tanpa membuka halaman yang wajib login terlebih dahulu, tujuan awalnya adalah halaman **Pengguna**. Klik **Kelola produk** di navigasi untuk pindah ke halaman CRUD produk.
 
 Fake Store API tidak menyimpan mutasi produk secara permanen. Aplikasi memperbarui daftar kelola setelah request berhasil, tetapi perubahan hanya berlaku selama halaman kelola terbuka. Kembali ke halaman lain atau reload akan mengembalikan daftar asli. Katalog dan keranjang tetap menggunakan data mereka sendiri, bukan hasil simulasi seller.
 

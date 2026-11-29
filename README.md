@@ -54,8 +54,6 @@ Tombol **Isi akun demo** di halaman login hanya mengisi form. Tekan **Masuk** un
 
 Register mengirim data ke `POST /users`. Fake Store API hanya mensimulasikan pendaftaran dan tidak menyimpan akun baru. Sesudah request berhasil, aplikasi menjelaskan bahwa login tetap menggunakan akun demo yang sudah tersedia di API. Password tidak disimpan di localStorage/sessionStorage dan tidak ditampilkan pada halaman pengguna.
 
-Proteksi halaman berada di React. Request pengguna menyertakan header `Authorization: Bearer <token>`, tetapi endpoint pengguna Fake Store API sendiri bersifat publik. Jadi project ini mendemonstrasikan protected routes frontend, bukan keamanan backend untuk data pengguna nyata.
-
 ## Endpoint
 
 | Endpoint                           | Pemakaian           |
@@ -134,24 +132,28 @@ src/
 | CSS Modules           | Styling per komponen melalui Vite    |
 | Oxlint dan Prettier   | Pemeriksaan dan format kode          |
 
-## Mencoba kelola produk
+## Protected route
 
-1. Klik **Kelola produk** di navigasi bagian atas, di antara **Elektronik** dan **Pengguna**. Pada layar kecil, buka tombol menu terlebih dahulu untuk melihat tautan tersebut.
-2. Jika belum login, aplikasi mengarahkan ke halaman login. Klik **Isi akun demo**, lalu **Masuk**. Setelah berhasil, aplikasi otomatis membuka `/seller/products`. Jika sudah login, tautan **Kelola produk** langsung membuka halaman tersebut.
-3. Klik **Tambah produk**, isi nama, harga USD, kategori, URL gambar, dan deskripsi, lalu simpan. Form mengirim `POST /products`.
-4. Klik **Edit** pada suatu produk. Form menampilkan data lama dan mengirim `PUT /products/:id` setelah disimpan.
-5. Klik **Hapus**, lalu konfirmasi **Ya, hapus produk** untuk mengirim `DELETE /products/:id`. Membatalkan konfirmasi tidak mengirim request.
-6. Jika request gagal, daftar tidak berubah dan input tetap tersedia untuk dicoba lagi.
+Halaman berikut dibungkus dengan komponen `ProtectedRoute` di `src/app/App.jsx`:
 
-Jika login lewat tombol **Masuk** tanpa membuka halaman yang wajib login terlebih dahulu, tujuan awalnya adalah halaman **Pengguna**. Klik **Kelola produk** di navigasi untuk pindah ke halaman CRUD produk.
+| Route | Halaman |
+| --- | --- |
+| `/users` | Daftar pengguna |
+| `/users/:userId` | Detail pengguna |
+| `/seller/products` | Kelola produk |
 
-Gunakan kolom **Cari produk** untuk mencari nama atau kategori, termasuk kategori berbahasa Indonesia seperti “elektronik” atau “pakaian pria”. Pencarian berlaku untuk seluruh daftar kelola, lalu hasilnya dibagi menjadi 6 produk per halaman. Tombol **Sebelumnya** dan **Berikutnya** berpindah halaman; **Reset pencarian** mengembalikan daftar lengkap. Mengubah pencarian kembali ke halaman pertama. Menambah produk juga mengosongkan pencarian dan membuka halaman pertama agar produk baru langsung terlihat.
+Alur aksesnya:
 
-Fake Store API tidak menyimpan mutasi produk secara permanen. Aplikasi memperbarui daftar kelola setelah request berhasil, tetapi perubahan hanya berlaku selama halaman kelola terbuka. Kembali ke halaman lain atau reload akan mengembalikan daftar asli. Katalog dan keranjang tetap menggunakan data mereka sendiri, bukan hasil simulasi seller.
+1. `ProtectedRoute` membaca token dari `AuthContext`.
+2. Jika token belum ada, pengguna diarahkan ke `/login`. Alamat halaman yang ingin dibuka disimpan di `location.state.from`.
+3. Setelah login berhasil, token disimpan di state dan `localStorage`, lalu pengguna dikembalikan ke halaman tujuan. Jika login langsung lewat tombol **Masuk**, tujuan awalnya adalah `/users`.
+4. Jika token tersedia, `Outlet` menampilkan halaman yang diminta. Saat logout, token dihapus sehingga halaman tersebut kembali membutuhkan login.
 
-Beberapa POST dapat mengembalikan ID produk yang sama. Daftar kelola memakai `rowId` lokal sebagai pembeda baris agar edit/hapus hanya memengaruhi baris yang dipilih; request tetap memakai `id` dari respons API. ID lokal ini tidak dikirim ke server.
+Contohnya, klik **Kelola produk** saat belum login akan membuka halaman login terlebih dahulu. Setelah berhasil masuk, aplikasi membuka `/seller/products`.
 
-Fake Store API tidak menyediakan role seller atau kepemilikan produk. Tidak ada login seller terpisah: semua akun yang berhasil login dapat membuka halaman kelola produk. Nama `/seller/products` hanya alamat halaman latihan untuk tambah, edit, dan hapus produk, bukan penanda hak akses khusus seller. Pembatasan akses di aplikasi hanya memeriksa keberadaan token login di frontend.
+Proteksi ini memeriksa keberadaan token di frontend, bukan memvalidasi keaslian atau masa berlaku token ke server. Request pengguna menyertakan header `Authorization: Bearer <token>`, tetapi endpoint pengguna Fake Store API sendiri bersifat publik.
+
+Tidak ada role atau login seller terpisah. Semua akun yang berhasil login dapat mengakses ketiga halaman tersebut. Halaman katalog, detail produk, dan keranjang dapat dibuka tanpa login.
 
 ## Batasan
 

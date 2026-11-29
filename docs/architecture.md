@@ -12,7 +12,7 @@ Mulai membaca dari `src/app/App.jsx`. File ini memasang Context dan menentukan h
 
 ## Mencari produk
 
-`CatalogPage` membaca pencarian, kategori, urutan, dan nomor halaman dari URL. `selectProducts` menyaring produk dengan `filter`, mengurutkan dengan `sort`, lalu mengambil bagian halaman dengan `slice`.
+`CatalogPage` membaca pencarian, kategori, urutan, dan nomor halaman dari URL. Jika kategori dipilih, `useFetch` meminta `/products/category/:category`. Nilai kategori di-encode agar spasi pada nama kategori tetap valid dalam URL. Komponen katalog diberi key kategori agar request sebelumnya dibatalkan saat kategori berubah. `selectProducts` menyaring produk dengan `filter`, mengurutkan dengan `sort`, lalu mengambil bagian halaman dengan `slice`.
 
 Mengubah filter mengembalikan halaman ke awal. URL menyimpan pilihan tersebut agar tombol kembali dan tautan yang dibagikan tetap berguna.
 
@@ -20,11 +20,23 @@ Mengubah filter mengembalikan halaman ke awal. URL menyimpan pilihan tersebut ag
 
 `LoginPage` menyimpan username dan password dengan `useState`. Saat form dikirim, fungsi `login` pada `AuthContext` meminta token dari API. Token disimpan di state dan sessionStorage. Password hanya dipakai untuk request form.
 
-`ProtectedRoute` memeriksa token. Jika belum login, pengguna diarahkan ke `/login`. Setelah login berhasil, pengguna kembali ke halaman pengguna yang sebelumnya diminta.
+`ProtectedRoute` memeriksa token. Jika belum login, pengguna diarahkan ke `/login`. Setelah login berhasil, pengguna kembali ke halaman pengguna atau seller yang sebelumnya diminta.
 
 `RegisterPage` memeriksa input lalu mengirim data ke `/users`. Karena API tidak menyimpan akun baru, halaman sukses menjelaskan batasan itu dan menyediakan tautan login dengan akun demo.
 
 `UsersPage` meminta `/users`, sedangkan `UserDetailPage` meminta `/users/:id`. Keduanya memakai `useFetch` dengan token. Field password dari respons user tidak dimasukkan ke tampilan.
+
+## Tambah edit dan hapus produk
+
+`SellerPage` menyalin daftar produk API ke state `items`. State ini khusus untuk daftar simulasi seller; perubahan di halaman ini tidak mengubah katalog dan tidak disimpan ke localStorage.
+
+`ProductForm` dipakai untuk tambah dan edit. Form memakai `useState` untuk input, lalu memvalidasi kolom wajib, harga positif, dan URL gambar HTTP/HTTPS sebelum memanggil `onSave`.
+
+Saat menambah, `sendData('/products', form, 'POST', token)` mengirim data ke API. Saat mengedit, metode berubah menjadi PUT dan URL menyertakan ID produk. Daftar lokal baru diubah setelah respons berhasil. Jika gagal, input form dipertahankan.
+
+Hapus dilakukan dua langkah: pilih produk, lalu konfirmasi. Sesudah DELETE berhasil, `filter` menghapus baris dari daftar. Ketika request gagal, produk tetap berada di daftar dan tombol bisa dipakai untuk mencoba lagi.
+
+`rowId` membedakan baris lokal karena Fake Store API dapat mengembalikan ID sama untuk beberapa produk baru. Aksi API tetap memakai ID dari server. `map` dan `filter` pada state memakai `rowId` agar tidak mengubah produk lain yang kebetulan memiliki ID API sama.
 
 ## Keranjang
 

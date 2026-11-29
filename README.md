@@ -28,14 +28,15 @@ Base URL default: `https://fakestoreapi.com`. Untuk menggantinya, salin `.env.ex
 ## Fitur
 
 - Daftar produk, detail produk, dan pagination 8 produk per halaman.
-- Pencarian, filter kategori, dan urutan harga/rating.
+- Pencarian, filter kategori melalui endpoint API, dan urutan harga/rating.
+- Area seller untuk tambah, edit, dan hapus produk melalui API, dilengkapi validasi dan konfirmasi hapus.
 - Halaman register dengan validasi kolom, email, dan konfirmasi password.
 - Login dengan username dan password dari API.
 - Token login disimpan di `sessionStorage`, sehingga sesi tetap ada saat reload pada tab yang sama.
 - Logout menghapus token dan menutup akses halaman pengguna.
 - Daftar pengguna dengan pagination 6 pengguna per halaman.
 - Detail pengguna yang menampilkan nama, username, email, telepon, dan alamat.
-- Protected routes untuk `/users` dan `/users/:userId`.
+- Protected routes untuk `/users`, `/users/:userId`, dan `/seller/products`.
 - Keranjang dengan tambah, ubah jumlah, hapus, dan penyimpanan `localStorage`.
 - Loading, error, coba lagi, hasil kosong, dan halaman tidak ditemukan.
 - Layout desktop/mobile dan CSS Modules per komponen.
@@ -57,17 +58,21 @@ Proteksi halaman berada di React. Request pengguna menyertakan header `Authoriza
 
 ## Endpoint
 
-| Endpoint                   | Pemakaian         |
-| -------------------------- | ----------------- |
-| `GET /products`            | Daftar produk     |
-| `GET /products/:id`        | Detail produk     |
-| `GET /products/categories` | Filter kategori   |
-| `POST /auth/login`         | Login dan token   |
-| `POST /users`              | Simulasi register |
-| `GET /users`               | Daftar pengguna   |
-| `GET /users/:id`           | Detail pengguna   |
+| Endpoint                           | Pemakaian           |
+| ---------------------------------- | ------------------- |
+| `GET /products`                    | Daftar produk       |
+| `GET /products/:id`                | Detail produk       |
+| `GET /products/categories`         | Daftar kategori     |
+| `GET /products/category/:category` | Produk per kategori |
+| `POST /products`                   | Tambah produk       |
+| `PUT /products/:id`                | Edit produk         |
+| `DELETE /products/:id`             | Hapus produk        |
+| `POST /auth/login`                 | Login dan token     |
+| `POST /users`                      | Simulasi register   |
+| `GET /users`                       | Daftar pengguna     |
+| `GET /users/:id`                   | Detail pengguna     |
 
-Pagination dilakukan di frontend karena API tidak menyediakan parameter halaman dan offset. Produk difilter dan diurutkan sebelum dibagi ke halaman.
+Pagination dilakukan di frontend karena API tidak menyediakan parameter halaman dan offset. Pemilihan kategori meminta produk dari endpoint kategori. Pencarian, pengurutan, dan pembagian halaman dilakukan pada hasil request tersebut.
 
 ## Struktur folder
 
@@ -96,6 +101,10 @@ src/
 │   ├── catalog/
 │   ├── not-found/
 │   ├── product/
+│   ├── seller/
+│   │   ├── SellerPage.jsx
+│   │   ├── ProductForm.jsx
+│   │   └── SellerPage.module.css
 │   └── users/
 ├── services/
 │   └── storeApi.js
@@ -130,13 +139,27 @@ Penjelasan alur: [docs/architecture.md](docs/architecture.md).
 | Testing Library React, User Event, Jest DOM | Menguji interaksi React              |
 | jsdom                                       | DOM untuk pengujian tanpa browser    |
 
+## Mencoba kelola produk
+
+1. Klik **Kelola produk** pada navigasi. Jika belum login, masuk dengan akun demo terlebih dahulu.
+2. Klik **Tambah produk**, isi nama, harga USD, kategori, URL gambar, dan deskripsi, lalu simpan.
+3. Klik **Edit** pada suatu produk. Form menampilkan data lama dan mengirim PUT setelah disimpan.
+4. Klik **Hapus**, lalu konfirmasi **Ya, hapus produk**. Membatalkan konfirmasi tidak mengirim request DELETE.
+5. Jika request gagal, daftar tidak berubah dan input tetap tersedia untuk dicoba lagi.
+
+Fake Store API tidak menyimpan mutasi produk secara permanen. Aplikasi memperbarui daftar kelola setelah request berhasil, tetapi perubahan hanya berlaku selama halaman kelola terbuka. Kembali ke halaman lain atau reload akan mengembalikan daftar asli. Katalog dan keranjang tetap menggunakan data mereka sendiri, bukan hasil simulasi seller.
+
+Beberapa POST dapat mengembalikan ID produk yang sama. Daftar kelola memakai `rowId` lokal sebagai pembeda baris agar edit/hapus hanya memengaruhi baris yang dipilih; request tetap memakai `id` dari respons API. ID lokal ini tidak dikirim ke server.
+
+Area seller dapat diakses setiap akun yang login sebagai latihan. API tidak menyediakan role seller atau kepemilikan produk, sehingga aplikasi tidak mengklaim menerapkan otorisasi seller pada backend.
+
 ## Batasan
 
-Harga mengikuti nilai API dalam USD. Keranjang adalah simulasi lokal tanpa checkout atau pembayaran. Batas 99 barang per produk merupakan batas UI, bukan stok API. CRUD seller belum dibuat.
+Harga mengikuti nilai API dalam USD. Keranjang adalah simulasi lokal tanpa checkout atau pembayaran. Batas 99 barang per produk merupakan batas UI, bukan stok API.
 
 Project menggunakan BrowserRouter. Hosting perlu fallback ke `index.html` untuk route seperti `/products/1` atau `/users/1`. Vite dev dan preview mendukungnya.
 
-Pengujian otomatis menggunakan mock request, termasuk login/register, protected routes, daftar/detail pengguna, katalog, dan keranjang. Test tersebut tidak membuktikan koneksi atau tampilan pada browser nyata. Pemeriksaan visual desktop/mobile dan uji POST authentication langsung belum dilakukan pada revisi ini.
+Pengujian otomatis menggunakan mock request, termasuk login/register, protected routes, daftar/detail pengguna, katalog, keranjang, serta POST/PUT/DELETE produk. Test tersebut tidak membuktikan koneksi atau tampilan pada browser nyata. Pemeriksaan visual desktop/mobile dan uji mutasi langsung ke server belum dilakukan pada revisi ini. Tes otomatis memeriksa metode HTTP, endpoint, payload, respons gagal, dan hasil interaksi memakai mock API.
 
 ## Repository
 

@@ -1,6 +1,6 @@
 # RUPA Market
 
-RUPA Market adalah project latihan React untuk menampilkan pakaian, perhiasan, dan elektronik dari Fake Store API. Desainnya memakai referensi `assignment-2`, dengan warna cerah, border hitam, dan bayangan tegas.
+RUPA Market adalah toko yang menjual beraneka rupa barang, seperti pakaian, perhiasan, dan elektronik dari Fake Store API. Desainnya menggunakan tema neobrutalism.
 
 ## Menjalankan project
 
@@ -32,7 +32,7 @@ Base URL default: `https://fakestoreapi.com`. Untuk menggantinya, salin `.env.ex
 - Pencarian berdasarkan nama atau kategori dan pagination 6 produk per halaman di halaman kelola produk.
 - Halaman register dengan validasi kolom, email, dan konfirmasi password.
 - Login dengan username dan password dari API.
-- Token login disimpan di `sessionStorage`, sehingga sesi tetap ada saat reload pada tab yang sama.
+- Token login disimpan di `localStorage`, sehingga sesi tetap ada saat reload pada tab yang sama.
 - Logout menghapus token dan menutup akses halaman pengguna.
 - Daftar pengguna dengan pagination 6 pengguna per halaman.
 - Detail pengguna yang menampilkan nama, username, email, telepon, dan alamat.

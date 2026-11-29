@@ -32,6 +32,7 @@ export function SellerPage() {
 
   useEffect(() => {
     if (products.data) {
+      // oxlint-disable-next-line react/set-state-in-effect
       setItems(products.data.map((product, index) => ({ ...product, rowId: index + 1 })))
     }
   }, [products.data])
@@ -136,11 +137,6 @@ export function SellerPage() {
           </Button>
         )}
       </div>
-      <p className={styles.note}>
-        Fake Store API tidak menyimpan perubahan produk. Hasil tambah, edit, dan hapus hanya tampil
-        di daftar kelola selama halaman ini terbuka. Katalog tetap memakai data asli server;
-        meninggalkan atau memuat ulang halaman ini akan mengembalikan daftar asli.
-      </p>
       {message && (
         <p className={styles.success} role="status">
           {message}

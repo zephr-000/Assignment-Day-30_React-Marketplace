@@ -66,13 +66,17 @@ export function StoreLayout() {
             <Link to="/?category=electronics" onClick={() => setMenuOpen(false)}>
               Elektronik
             </Link>
-            <NavLink to="/seller/products" onClick={() => setMenuOpen(false)}>
+            <NavLink
+              to="/seller/products"
+              className={({ isActive }) => (isActive ? styles.active : '')}
+              onClick={() => setMenuOpen(false)}
+            >
               Kelola produk
             </NavLink>
             <NavLink
               to="/users"
-              onClick={() => setMenuOpen(false)}
               className={({ isActive }) => (isActive ? styles.active : '')}
+              onClick={() => setMenuOpen(false)}
             >
               Pengguna
             </NavLink>

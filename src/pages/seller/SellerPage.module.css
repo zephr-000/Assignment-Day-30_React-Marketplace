@@ -21,14 +21,6 @@
 .heading h1 span {
   color: var(--orange);
 }
-.note {
-  padding: 20px;
-  border: var(--line);
-  background: #fff8d7;
-  font-size: 0.875rem;
-  line-height: 1.8;
-  margin-bottom: 28px;
-}
 .error,
 .success {
   padding: 16px 20px;

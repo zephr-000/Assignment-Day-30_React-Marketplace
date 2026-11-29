@@ -1,4 +1,3 @@
-// Deliberately small test fixtures. Production always requests Fake Store API.
 export const products = Array.from({ length: 11 }, (_, index) => ({
   id: index + 1,
   title: `Produk uji ${index + 1}`,

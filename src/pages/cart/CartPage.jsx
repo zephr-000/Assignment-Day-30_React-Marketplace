@@ -9,7 +9,7 @@ import { Icon } from '../../components/ui/Icon.jsx'
 import styles from './CartPage.module.css'
 
 export function CartPage() {
-  const { items, count, total, dispatch, storageError } = useCart()
+  const { items, count, total, updateQuantity, removeItem, storageError } = useCart()
   useEffect(() => {
     document.title = 'Keranjang — RUPA Market'
   }, [])
@@ -58,9 +58,7 @@ export function CartPage() {
                       <button
                         aria-label={`Kurangi jumlah ${item.title}`}
                         disabled={item.quantity === 1}
-                        onClick={() =>
-                          dispatch({ type: 'quantity', id: item.id, quantity: item.quantity - 1 })
-                        }
+                        onClick={() => updateQuantity(item.id, item.quantity - 1)}
                       >
                         <Icon name="minus" size={16} />
                       </button>
@@ -68,16 +66,14 @@ export function CartPage() {
                       <button
                         aria-label={`Tambah jumlah ${item.title}`}
                         disabled={item.quantity >= 99}
-                        onClick={() =>
-                          dispatch({ type: 'quantity', id: item.id, quantity: item.quantity + 1 })
-                        }
+                        onClick={() => updateQuantity(item.id, item.quantity + 1)}
                       >
                         <Icon name="plus" size={16} />
                       </button>
                     </div>
                     <button
                       className={styles.remove}
-                      onClick={() => dispatch({ type: 'remove', id: item.id })}
+                      onClick={() => removeItem(item.id)}
                       aria-label={`Hapus ${item.title}`}
                     >
                       <Icon name="trash" size={16} />

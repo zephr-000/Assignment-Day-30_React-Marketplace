@@ -1,23 +1,26 @@
 import { describe, expect, it, vi } from 'vitest'
-import { getProduct, getProducts } from '../src/services/storeApi.js'
+import { request, sendData } from '../src/services/storeApi.js'
 
-describe('Penanganan respons API', () => {
-  it('menolak HTTP error tanpa menganggapnya sebagai katalog kosong', async () => {
+describe('Permintaan API', () => {
+  it('menangani HTTP error', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('', { status: 503 })))
-    await expect(getProducts()).rejects.toThrow('503')
+    await expect(request('/products')).rejects.toThrow('503')
   })
-  it('menolak respons dengan skema salah', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('{"products":[]}')))
-    await expect(getProducts()).rejects.toThrow('Data produk tidak sesuai')
+  it('menangani JSON yang rusak', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('invalid json')))
+    await expect(request('/products')).rejects.toThrow('Respons server tidak valid')
   })
-  it('menganggap respons detail kosong sebagai produk tidak ditemukan', async () => {
+  it('mengembalikan null untuk detail kosong', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('')))
-    expect(await getProduct('999')).toBeNull()
+    expect(await request('/products/999')).toBeNull()
   })
-  it('menolak ID invalid tanpa request ke server', async () => {
-    const fetchMock = vi.fn()
-    vi.stubGlobal('fetch', fetchMock)
-    expect(await getProduct('invalid')).toBeNull()
-    expect(fetchMock).not.toHaveBeenCalled()
+  it('menampilkan pesan saat login ditolak server', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(new Response('incorrect password', { status: 401 })),
+    )
+    await expect(sendData('/auth/login', { username: 'test', password: 'wrong' })).rejects.toThrow(
+      'Username atau password salah',
+    )
   })
 })

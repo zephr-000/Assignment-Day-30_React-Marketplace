@@ -1,7 +1,6 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { getProduct } from '../../services/storeApi.js'
-import { useAsyncResource } from '../../hooks/useAsyncResource.js'
+import { useFetch } from '../../hooks/useFetch.js'
 import { useProducts } from '../../features/products/ProductsContext.jsx'
 import { useCart } from '../../features/cart/CartContext.jsx'
 import { categoryLabel, formatPrice } from '../../features/products/productUtils.js'
@@ -164,10 +163,8 @@ function ProductContent({ product }) {
   )
 }
 
-export function ProductPage() {
-  const { productId } = useParams()
-  const loadProduct = useCallback((options) => getProduct(productId, options), [productId])
-  const { data, loading, error, retry } = useAsyncResource(loadProduct)
+function ProductDetails({ productId }) {
+  const { data, loading, error, retry } = useFetch('/products/' + productId)
   useEffect(() => {
     document.title = 'Detail produk — RUPA Market'
   }, [productId])
@@ -200,4 +197,20 @@ export function ProductPage() {
       )}
     </div>
   )
+}
+
+export function ProductPage() {
+  const { productId } = useParams()
+  if (!/^\d+$/.test(productId) || Number(productId) < 1) {
+    return (
+      <div className="container">
+        <Feedback
+          title="Produk tidak ditemukan"
+          message="ID produk tidak valid."
+          action={<Button to="/">Kembali ke katalog</Button>}
+        />
+      </div>
+    )
+  }
+  return <ProductDetails key={productId} productId={productId} />
 }

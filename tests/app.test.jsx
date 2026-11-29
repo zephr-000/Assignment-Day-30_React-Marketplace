@@ -48,7 +48,6 @@ describe('Alur belanja React', () => {
     await user.click(screen.getByRole('button', { name: 'Tambah jumlah Produk uji 2' }))
     expect(screen.getByLabelText('Jumlah Produk uji 2')).toHaveTextContent('3')
     expect(screen.getAllByText('$60.00').length).toBeGreaterThan(0)
-    // Remount approximates a reload and verifies persistence, without a real browser.
     view.unmount()
     render(<App />)
     expect(screen.getByLabelText('Jumlah Produk uji 2')).toHaveTextContent('3')

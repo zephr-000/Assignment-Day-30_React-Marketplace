@@ -24,10 +24,10 @@ export default function App() {
               <Route element={<StoreLayout />}>
                 <Route index element={<CatalogPage />} />
                 <Route path="products/:productId" element={<ProductPage />} />
-                <Route path="cart" element={<CartPage />} />
                 <Route path="login" element={<LoginPage />} />
                 <Route path="register" element={<RegisterPage />} />
                 <Route element={<ProtectedRoute />}>
+                  <Route path="cart" element={<CartPage />} />
                   <Route path="seller/products" element={<SellerPage />} />
                   <Route path="users" element={<UsersPage />} />
                   <Route path="users/:userId" element={<UserDetailPage />} />

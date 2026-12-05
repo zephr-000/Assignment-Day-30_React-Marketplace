@@ -15,7 +15,9 @@ export function LoginPage() {
 
   const requestedPage = location.state?.from || '/users'
   const nextPage =
-    requestedPage.startsWith('/users') || requestedPage.startsWith('/seller/')
+    requestedPage === '/cart' ||
+    requestedPage.startsWith('/users') ||
+    requestedPage.startsWith('/seller/')
       ? requestedPage
       : '/users'
 

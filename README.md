@@ -150,6 +150,7 @@ Halaman berikut dibungkus dengan komponen `ProtectedRoute` di `src/app/App.jsx`:
 | `/users` | Daftar pengguna |
 | `/users/:userId` | Detail pengguna |
 | `/seller/products` | Kelola produk |
+| `/cart` | Keranjang |
 
 Alur aksesnya:
 
@@ -158,11 +159,11 @@ Alur aksesnya:
 3. Setelah login berhasil, token disimpan di state dan `localStorage`, lalu pengguna dikembalikan ke halaman tujuan. Jika login langsung lewat tombol **Masuk**, tujuan awalnya adalah `/users`.
 4. Jika token tersedia, `Outlet` menampilkan halaman yang diminta. Saat logout, token dihapus sehingga halaman tersebut kembali membutuhkan login.
 
-Contohnya, klik **Kelola produk** saat belum login akan membuka halaman login terlebih dahulu. Setelah berhasil masuk, aplikasi membuka `/seller/products`.
+Contohnya, klik **Keranjang** saat belum login akan membuka halaman login terlebih dahulu. Setelah berhasil masuk, aplikasi membuka `/cart`. Alur yang sama berlaku saat membuka halaman pengguna atau kelola produk.
 
 Proteksi ini memeriksa keberadaan token di frontend, bukan memvalidasi keaslian atau masa berlaku token ke server. Request pengguna menyertakan header `Authorization: Bearer <token>`, tetapi endpoint pengguna Fake Store API sendiri bersifat publik.
 
-Tidak ada role atau login seller terpisah. Semua akun yang berhasil login dapat mengakses ketiga halaman tersebut. Halaman katalog, detail produk, dan keranjang dapat dibuka tanpa login.
+Tidak ada role atau login seller terpisah. Semua akun yang berhasil login dapat mengakses halaman yang dilindungi. Halaman katalog dan detail produk dapat dibuka tanpa login.
 
 ## Repository
 

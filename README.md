@@ -81,6 +81,8 @@ Register mengirim data ke `POST /users`. Fake Store API hanya mensimulasikan pen
 
 Pagination dilakukan di frontend karena API tidak menyediakan parameter halaman dan offset. Pemilihan kategori meminta produk dari endpoint kategori. Pencarian, pengurutan, dan pembagian halaman dilakukan pada hasil request tersebut.
 
+Fake Store API hanya mensimulasikan `POST`, `PUT`, dan `DELETE`; perubahan produk tidak disimpan di server. Karena itu, hasil CRUD hanya diperbarui pada daftar simulasi di halaman kelola produk selama halaman tersebut terbuka. Katalog Jelajah dan detail produk tetap menampilkan data dari API. Setelah meninggalkan atau memuat ulang halaman kelola, daftarnya kembali ke data asli.
+
 ## Struktur folder
 
 ```text

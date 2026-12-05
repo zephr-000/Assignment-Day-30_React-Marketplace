@@ -18,7 +18,7 @@ export function SellerPage() {
   const [editingProduct, setEditingProduct] = useState(null)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
-  const [message, setMessage] = useState('')
+  const [successMessage, setSuccessMessage] = useState('')
   const [deleteTarget, setDeleteTarget] = useState(null)
   const [deleting, setDeleting] = useState(false)
   const [query, setQuery] = useState('')
@@ -46,7 +46,7 @@ export function SellerPage() {
     setEditingProduct(product)
     setShowForm(true)
     setError('')
-    setMessage('')
+    setSuccessMessage('')
     window.scrollTo(0, 0)
   }
 
@@ -75,13 +75,13 @@ export function SellerPage() {
             return item
           }),
         )
-        setMessage('Produk berhasil diperbarui di daftar simulasi.')
+        setSuccessMessage('Produk berhasil diperbarui.')
       } else {
         setItems((currentItems) => {
           const rowId = Math.max(0, ...currentItems.map((item) => item.rowId)) + 1
           return [{ ...form, id: result.id, rowId }, ...currentItems]
         })
-        setMessage('Produk berhasil ditambahkan ke daftar simulasi.')
+        setSuccessMessage('Produk berhasil ditambahkan.')
         setQuery('')
         setPage(1)
       }
@@ -96,7 +96,7 @@ export function SellerPage() {
   function confirmDelete(product) {
     setDeleteTarget(product)
     setError('')
-    setMessage('')
+    setSuccessMessage('')
     window.scrollTo(0, 0)
   }
 
@@ -111,7 +111,7 @@ export function SellerPage() {
       })
       setItems((currentItems) => currentItems.filter((item) => item.rowId !== deleteTarget.rowId))
       setDeleteTarget(null)
-      setMessage('Produk berhasil dihapus dari daftar simulasi.')
+      setSuccessMessage('Produk berhasil dihapus.')
     } catch (error) {
       setError(error.message)
     } finally {
@@ -137,36 +137,60 @@ export function SellerPage() {
           </Button>
         )}
       </div>
-      {message && (
-        <p className={styles.success} role="status">
-          {message}
-        </p>
-      )}
-      {error && (
+      {error && !deleteTarget && (
         <p className={styles.error} role="alert">
           {error}
         </p>
       )}
       {deleteTarget && (
-        <section className={styles.confirmation} aria-label="Konfirmasi hapus">
-          <h2>Hapus produk ini?</h2>
-          <p>{deleteTarget.title} akan dihapus dari daftar simulasi ini.</p>
-          <div className={styles.actions}>
-            <Button className={styles.danger} onClick={deleteProduct} disabled={deleting}>
-              {deleting ? 'Menghapus…' : 'Ya, hapus produk'}
-            </Button>
-            <Button
-              variant="secondary"
-              onClick={() => {
-                setDeleteTarget(null)
-                setError('')
-              }}
-              disabled={deleting}
-            >
-              Batal hapus
-            </Button>
-          </div>
-        </section>
+        <div className={styles.modalBackdrop}>
+          <section
+            className={styles.modal}
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="delete-title"
+            aria-describedby="delete-message"
+          >
+            <h2 id="delete-title">Hapus produk ini?</h2>
+            <p id="delete-message">Produk “{deleteTarget.title}” akan dihapus. Lanjutkan?</p>
+            {error && (
+              <p className={styles.error} role="alert">
+                {error}
+              </p>
+            )}
+            <div className={styles.actions}>
+              <Button className={styles.danger} onClick={deleteProduct} disabled={deleting}>
+                {deleting ? 'Menghapus…' : 'Ya, hapus produk'}
+              </Button>
+              <Button
+                variant="secondary"
+                onClick={() => {
+                  setDeleteTarget(null)
+                  setError('')
+                }}
+                disabled={deleting}
+              >
+                Batal
+              </Button>
+            </div>
+          </section>
+        </div>
+      )}
+      {successMessage && (
+        <div className={styles.modalBackdrop}>
+          <section
+            className={styles.modal}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="success-title"
+          >
+            <h2 id="success-title">Berhasil</h2>
+            <p>{successMessage}</p>
+            <div className={styles.actions}>
+              <Button onClick={() => setSuccessMessage('')}>Oke</Button>
+            </div>
+          </section>
+        </div>
       )}
       {products.error ? (
         <Feedback

@@ -21,8 +21,7 @@
 .heading h1 span {
   color: var(--orange);
 }
-.error,
-.success {
+.error {
   padding: 16px 20px;
   border: var(--line);
   margin-bottom: 24px;
@@ -31,10 +30,6 @@
 .error {
   color: #922c1d;
   background: #fff0eb;
-}
-.success {
-  background: #d9f2df;
-  color: #244b2e;
 }
 .loading {
   text-align: center;
@@ -192,19 +187,32 @@
   border: 0;
   text-decoration: underline;
 }
-.confirmation {
-  padding: 24px;
-  background: #fff0eb;
-  border: var(--line);
-  margin-bottom: 24px;
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(25 25 25 / 55%);
 }
-.confirmation h2 {
+.modal {
+  width: min(100%, 460px);
+  padding: 28px;
+  border: var(--line);
+  background: white;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.modal h2 {
   font-size: 1.3rem;
 }
-.confirmation p {
+.modal p {
   line-height: 1.8;
   margin-block: 12px 20px;
   overflow-wrap: anywhere;
+}
+.modal .actions {
+  justify-content: end;
 }
 .danger {
   background: #ffd1c6;

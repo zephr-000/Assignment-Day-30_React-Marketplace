@@ -159,7 +159,7 @@ Alur aksesnya:
 3. Setelah login berhasil, token disimpan di state dan `localStorage`, lalu pengguna dikembalikan ke halaman tujuan. Jika login langsung lewat tombol **Masuk**, tujuan awalnya adalah `/users`.
 4. Jika token tersedia, `Outlet` menampilkan halaman yang diminta. Saat logout, token dihapus sehingga halaman tersebut kembali membutuhkan login.
 
-Contohnya, klik **Keranjang** saat belum login akan membuka halaman login terlebih dahulu. Setelah berhasil masuk, aplikasi membuka `/cart`. Alur yang sama berlaku saat membuka halaman pengguna atau kelola produk.
+Menu **Kelola produk** dan **Pengguna** hanya muncul setelah login. Kalau belum login dan membuka salah satu route itu lewat URL, aplikasi mengarahkan ke halaman login. Klik **Keranjang** saat belum login juga membuka halaman login terlebih dahulu. Setelah berhasil masuk, aplikasi kembali ke halaman tujuan.
 
 Proteksi ini memeriksa keberadaan token di frontend, bukan memvalidasi keaslian atau masa berlaku token ke server. Request pengguna menyertakan header `Authorization: Bearer <token>`, tetapi endpoint pengguna Fake Store API sendiri bersifat publik.
 

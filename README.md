@@ -1,5 +1,7 @@
 # RUPA Market
 
+[Coba RUPA Market](https://rupamarket.netlify.app)
+
 RUPA Market adalah toko yang menjual beraneka rupa barang, seperti pakaian, perhiasan, dan elektronik dari Fake Store API. Desainnya menggunakan tema neobrutalism.
 
 ## Menjalankan project
